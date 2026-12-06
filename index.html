@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101310">
+<title>THE LONG GAME</title>
+<style>
+:root {
+--bg:#101310;
+--panel:#191e19;
+--panel2:#202720;
+--green:#a6d58b;
+--muted:#929b91;
+--white:#f1f4ee;
+--line:#303930;
+}
+* {box-sizing:border-box}
+body {
+margin:0;
+background:var(--bg);
+color:var(--white);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+min-height:100vh;
+}
+header {
+padding:27px 22px 16px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.brand {font-size:20px;font-weight:850;letter-spacing:2px}
+.brand span {color:var(--green)}
+.date {font-size:12px;color:var(--muted);margin-top:5px}
+.status {
+border:1px solid var(--line);
+border-radius:30px;
+padding:8px 12px;
+font-size:11px;
+color:var(--green);
+}
+main {padding:8px 18px 100px;max-width:700px;margin:auto}
+h1 {font-size:29px;letter-spacing:-1px;margin:16px 0 6px}
+.subtitle {color:var(--muted);font-size:13px}
+.card {
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:17px;
+padding:18px;
+margin-top:15px;
+}
+.card-title {
+color:var(--muted);
+text-transform:uppercase;
+letter-spacing:1.4px;
+font-size:10px;
+font-weight:700;
+}
+.hero {
+background:linear-gradient(135deg,#263b29,#19231b);
+border-color:#3b503a;
+padding:23px;
+}
+.hero h2 {font-size:23px;margin:12px 0 7px}
+.hero p {font-size:13px;color:#c0cbbd;line-height:1.5}
+.tag {color:var(--green);font-size:10px;letter-spacing:1.5px;font-weight:800}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.metric {font-size:25px;font-weight:750;margin-top:12px}
+.small {font-size:12px;color:var(--muted);margin-top:5px}
+.progress {height:6px;background:#303930;border-radius:10px;margin-top:15px;overflow:hidden}
+.progress div {height:100%;background:var(--green);width:0%}
+.section {display:none}
+.section.active {display:block}
+.item {
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 0;border-bottom:1px solid var(--line);gap:10px;
+}
+.item:last-child {border:0}
+.item strong {font-size:14px}
+.item small {display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.pill {font-size:10px;color:var(--green);background:#263627;padding:7px 10px;border-radius:20px}
+button {
+border:1px solid var(--line);
+background:var(--panel2);
+color:var(--white);
+border-radius:12px;
+padding:11px 14px;
+font-size:12px;
+cursor:pointer;
+}
+button.primary {background:var(--green);color:#142014;border:0;font-weight:750}
+button:active {opacity:.7}
+nav {
+position:fixed;bottom:0;left:0;right:0;
+background:#151a15;border-top:1px solid var(--line);
+display:flex;justify-content:space-around;
+padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+z-index:5;
+}
+nav button {
+background:transparent;border:0;padding:7px 3px;
+color:var(--muted);font-size:10px;min-width:0;
+}
+nav button span {display:block;font-size:19px;margin-bottom:4px}
+nav button.active {color:var(--green)}
+input,textarea {
+width:100%;background:var(--bg);border:1px solid var(--line);
+color:var(--white);border-radius:10px;padding:12px;
+margin:8px 0 14px;font:inherit;
+}
+label {font-size:12px;color:var(--muted)}
+.check {accent-color:var(--green);width:18px;height:18px}
+footer {text-align:center;color:#687267;font-size:10px;padding:24px}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand">THE <span>LONG</span> GAME</div>
+<div class="date" id="todayDate"></div>
+</div>
+<div class="status">● YOUR JOURNEY</div>
+</header>
+
+<main>
+<section class="section active" id="today">
+<div class="tag">THE BIGGER PICTURE</div>
+<h1>Play the long game.</h1>
+<div class="subtitle">Small actions. Consistent progress. Better every day.</div>
+
+<div class="card hero">
+<div class="tag">YOUR NEXT BIG CHALLENGE</div>
+<h2>51 KM ULTRA</h2>
+<p>31 July 2027 · Your goal is to get to that start line ready to finish.</p>
+<div class="progress"><div></div></div>
+<div class="small">Your journey starts with today's decisions.</div>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="card-title">Running</div>
+<div class="metric">Garmin</div>
+<div class="small">Connect your training</div>
+</div>
+<div class="card">
+<div class="card-title">Strength</div>
+<div class="metric">3 days</div>
+<div class="small">Weekly gym structure</div>
+</div>
+<div class="card">
+<div class="card-title">Nutrition</div>
+<div class="metric">Fuel well</div>
+<div class="small">Track your intake</div>
+</div>
+<div class="card">
+<div class="card-title">Life</div>
+<div class="metric">Every day</div>
+<div class="small">Build better habits</div>
+</div>
+</div>
+
+<div class="card">
+<div class="card-title">TODAY'S CHECK-IN</div>
+<div class="item">
+<div><strong>Move with purpose</strong><small>Complete today's training</small></div>
+<input class="check" type="checkbox" aria-label="Training completed">
+</div>
+<div class="item">
+<div><strong>Fuel your body</strong><small>Stay on top of nutrition</small></div>
+<input class="check" type="checkbox" aria-label="Nutrition completed">
+</div>
+<div class="item">
+<div><strong>Make time for yourself</strong><small>One positive action today</small></div>
+<input class="check" type="checkbox" aria-label="Personal goal completed">
+</div>
+</div>
+</section>
+
+<section class="section" id="running">
+<div class="tag">ENDURANCE</div>
+<h1>Running.</h1>
+<div class="subtitle">Your Garmin training journey.</div>
+<div class="card hero">
+<div class="tag">PRIMARY TRAINING SOURCE</div>
+<h2>Garmin Coach</h2>
+<p>Your Garmin Coach plan will remain in control of your running prescriptions. Completed activities and training data will be brought into this app once integration is implemented.</p>
+<span class="pill">Integration pending</span>
+</div>
+<div class="card">
+<div class="card-title">YOUR GOAL</div>
+<div class="metric">51 kilometres</div>
+<div class="small">31 July 2027 · Mixed trail</div>
+</div>
+</section>
+
+<section class="section" id="strength">
+<div class="tag">BUILD STRENGTH</div>
+<h1>Strength.</h1>
+<div class="subtitle">Your programme, your decisions.</div>
+<div class="card">
+<div class="item"><div><strong>Monday</strong><small>Full body</small></div><span class="pill">3 days / week</span></div>
+<div class="item"><div><strong>Wednesday</strong><small>Full body</small></div><span class="pill">Editable</span></div>
+<div class="item"><div><strong>Friday</strong><small>Upper body</small></div><span class="pill">Editable</span></div>
+<p class="small">The full exercise editor and workout history will be added next.</p>
+</div>
+</section>
+
+<section class="section" id="nutrition">
+<div class="tag">FUEL YOUR PROGRESS</div>
+<h1>Nutrition.</h1>
+<div class="subtitle">Lose body fat. Maintain strength. Build endurance.</div>
+<div class="grid">
+<div class="card"><div class="card-title">Calories</div><div class="metric">—</div><div class="small">Daily intake</div></div>
+<div class="card"><div class="card-title">Protein</div><div class="metric">—</div><div class="small">Daily intake</div></div>
+<div class="card"><div class="card-title">Carbs</div><div class="metric">—</div><div class="small">Daily intake</div></div>
+<div class="card"><div class="card-title">Fats</div><div class="metric">—</div><div class="small">Daily intake</div></div>
+</div>
+<div class="card">
+<p class="small">Your food diary, macro tracking, hydration and fuelling guidance will be built into this section. No targets have been set yet.</p>
+</div>
+</section>
+
+<section class="section" id="life">
+<div class="tag">BEYOND TRAINING</div>
+<h1>Life.</h1>
+<div class="subtitle">Build the life you want to live.</div>
+<div class="card">
+<div class="card-title">YOUR GOALS</div>
+<label for="goal">Add a personal goal</label>
+<input id="goal" placeholder="What do you want to achieve?">
+<button class="primary" onclick="addGoal()">Add goal</button>
+<div id="goalsList"></div>
+</div>
+<div class="card">
+<div class="card-title">DAILY REFLECTION</div>
+<label for="reflection">What went well today?</label>
+<textarea id="reflection" rows="4" placeholder="Write a few thoughts..."></textarea>
+<button class="primary" onclick="saveReflection()">Save reflection</button>
+<div class="small" id="reflectionStatus"></div>
+</div>
+</section>
+
+<section class="section" id="coach">
+<div class="tag">THE BIGGER PICTURE</div>
+<h1>Your coach.</h1>
+<div class="subtitle">One place to bring everything together.</div>
+<div class="card hero">
+<h2>Consistency wins.</h2>
+<p>Your future coach will bring together running, gym training, nutrition and lifestyle information to help you make better decisions.</p>
+</div>
+<div class="card">
+<div class="card-title">COMING TO YOUR COACH</div>
+<div class="item"><strong>Training balance</strong><span class="pill">Planned</span></div>
+<div class="item"><strong>Nutrition insights</strong><span class="pill">Planned</span></div>
+<div class="item"><strong>Strength progression</strong><span class="pill">Planned</span></div>
+<div class="item"><strong>Weekly reviews</strong><span class="pill">Planned</span></div>
+</div>
+</section>
+<footer>THE LONG GAME · BUILT FOR THE LONG RUN</footer>
+</main>
+
+<nav>
+<button class="active" onclick="showSection('today',this)"><span>⌂</span>Today</button>
+<button onclick="showSection('running',this)"><span>↗</span>Running</button>
+<button onclick="showSection('strength',this)"><span>✦</span>Strength</button>
+<button onclick="showSection('nutrition',this)"><span>◉</span>Nutrition</button>
+<button onclick="showSection('life',this)"><span>◎</span>Life</button>
+<button onclick="showSection('coach',this)"><span>✧</span>Coach</button>
+</nav>
+
+<script>
+document.getElementById('todayDate').textContent =
+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+function showSection(id,button) {
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+window.scrollTo(0,0);
+}
+function addGoal() {
+const field=document.getElementById('goal');
+const value=field.value.trim();
+if(!value)return;
+const item=document.createElement('div');
+item.className='item';
+const title=document.createElement('strong');
+title.textContent=value;
+item.appendChild(title);
+document.getElementById('goalsList').appendChild(item);
+field.value='';
+}
+function saveReflection() {
+document.getElementById('reflectionStatus').textContent =
+'Reflection entered in this session. Cloud saving will be added when connected.';
+}
+</script>
+</body>
+</html
